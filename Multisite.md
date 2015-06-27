@@ -9,7 +9,17 @@ If you want multi-site support, customize add the following lines to the `post-i
 
 ### Editing `wp-config-local.php`
 
-TODO
+We have one WP site live at a time, when you flip between sites, you need to edit `wp-config-local.php` to comment out the other sites.  In this example, site2 is live.
+
+```
+// define( 'DOMAIN_CURRENT_SITE', 'site1.dev' );
+// define( 'SITE_ID_CURRENT_SITE', 1 );
+// define( 'BLOG_ID_CURRENT_SITE', 1 );
+
+define( 'DOMAIN_CURRENT_SITE', 'site2.dev' );
+define( 'SITE_ID_CURRENT_SITE', 2 );
+define( 'BLOG_ID_CURRENT_SITE', 2 );
+```
 
 ### Multiple themes
 
@@ -19,4 +29,13 @@ In dev, we only want to build and watch the theme we're working on.  To set the 
 
 ### Apache
 
-TODO
+Sample config allowing for multiple domains:
+
+```
+<VirtualHost *:80>
+    DocumentRoot "/Users/omar/sites/bubs"
+    ServerName bubs.dev
+    ServerAlias *.bubs.*
+    ServerAlias *.site2.*
+</VirtualHost>
+```
