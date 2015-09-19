@@ -1,4 +1,4 @@
-** When you need a one-off page template, page styles, or page ACF, use the template-* prefix.
+### When you need a one-off page template, page styles, or page ACF, use the template-* prefix.
 
 1. When ACF ties fields to a page, it ties it to the numeric ID.  This is fragile.
 
@@ -6,6 +6,6 @@
 
 ----
 
-** For twitter or other social links, use `url_encode` instead of `e(url)`
+### For twitter or other social links, use `url_encode` instead of `e(url)`
 
 __needs cite__
