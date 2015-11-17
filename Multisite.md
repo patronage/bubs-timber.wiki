@@ -27,6 +27,15 @@ Some themes have a gulp configuration inside of each theme.  We prefer to have a
 
 In dev, we only want to build and watch the theme we're working on.  To set the active theme, we adjust `gulpconfig.json`.
 
+### Sharing between themes
+
+If we have site themes that have some shared dependencies, but are still different enough to merit different themes, we'll create a `themes/_shared-assets` folder.  This isn't an actual theme, and it won't be selectable in the backend.
+
+Within here, we can store shared SCSS, JS, shared twig partials, bower components, wordpress global theme helpers, and global ACF json files.
+
+* for acf json, you need to [update the path it looks for](http://www.advancedcustomfields.com/resources/local-json/).
+* scss can either be relative, or you can use the sass `includePaths` option.
+
 ### Apache
 
 Sample config allowing for multiple domains:
