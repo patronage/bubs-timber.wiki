@@ -6,3 +6,4 @@ Here are some tips we've learned over time.  (just a table of contents for now)
 * Cleaning up Meta tags
 * BSD Bootstrap
 * Loading fonts cross domain
+* Using BrowserSync to proxy while doing development.
