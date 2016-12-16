@@ -33,7 +33,7 @@ When calling from a timber file, we have a few twig helpers you can use.
 
 1) You can use the `rev` function, and call a file like this: <link rel="stylesheet" href="{{ function("rev", "css/screen.css") }}">
 
-2) Or you can call the file without revisioning, but with env locations like this: `<img src="{{ img_dir }}/play-tinted-circle.png" alt="">`. There are variables for `assets_dir`, `img_dir`, `css_dir`, `js_dir`.
+2) Or you can call the file without revisioning, but with env locations like this: `<img src="{{ img_dir }}/logo.png" alt="">`. There are variables for `assets_dir`, `img_dir`, `css_dir`, `js_dir`.
 
 
 
