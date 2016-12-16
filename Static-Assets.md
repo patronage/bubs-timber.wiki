@@ -17,7 +17,6 @@ It looks like this:
   "css/screen.css": "css/screen-479e960066.css",
   "fonts/avenir/31E66B_0_0.eot": "fonts/avenir/31E66B_0_0-2540f57a07.eot",
   "fonts/avenir/31E66B_0_0.ttf": "fonts/avenir/31E66B_0_0-2b9fba3051.ttf",
-  ...
 ```
 
 ## How to refer to assets
@@ -34,7 +33,7 @@ When calling from a timber file, we have a few twig helpers you can use.
 
 1) You can use the `rev` function, and call a file like this: <link rel="stylesheet" href="{{ function("rev", "css/screen.css") }}">
 
-2) Or you can call the file without revisioning, but with env locations like this: `<img src="{{img_dir}}/play-tinted-circle.png" alt="">`. There are variables for `assets_dir`, `img_dir`, `css_dir`, `js_dir`.
+2) Or you can call the file without revisioning, but with env locations like this: `<img src="{{ img_dir }}/play-tinted-circle.png" alt="">`. There are variables for `assets_dir`, `img_dir`, `css_dir`, `js_dir`.
 
 
 
