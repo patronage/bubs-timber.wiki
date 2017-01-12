@@ -1,0 +1,34 @@
+We use [Advanced Custom Fields](https://www.advancedcustomfields.com/resources/) pretty heavily to provide custom UX for content editors. 
+
+## Version Control 
+
+ACF has a [JSON sync](https://www.advancedcustomfields.com/resources/synchronized-json/) functionality that we use to allow us to keep track of changes in version control. The way it works is it looks at in your database for `acf-field-group` post type entries in the `wp_posts` table, and then compares the modified timestamp to the value in the matching JSON file.
+
+### Production
+
+Our recommended workflow is to have the JSON files be the source of truth in production. To ensure this you need to maske sure no one ever edits in production using the ACF interface. This means zero production DB entries, and therefore JSON always wins out.
+
+Should you inadvertently run sync in production, it's easy enough to use SQL to reset:
+
+``` sql
+DELETE FROM `wp_posts` WHERE `post_type` = 'acf-field-group' OR `post_type` = 'acf-field';
+```
+
+### Development
+
+Locally, you'll frequently be pulling the DB down from production, so you'll have the same zero DB entries, and be unable to edit fields. In order to make things editable via the ACF editor, you need to sync the field group via the `Sync available` tab. After syncing, make your changes, then commit the resulting changes. Once deployed, there is nothing to do to make those changes viewable in production.
+
+If you want to make the entire set of ACF fields editable , you can use the [acf-pro-sync](https://wordpress.org/plugins/acf-pro-sync/) plugin which will clear out and then re-create all ACF fields in the database. We install this by default, and enable via `mu-plugins/local-plugins.php`.
+
+One thing to make sure is that you're `acf-json` folder is writeable locally. You can use this command, which we also make happen automatically as a part of running composer install: `chmod -R 755 wp-content/themes/nextgen/acf-json/*`.
+
+## Using ACF
+
+### Flex Content and reusable fields
+
+One approach that clients love is to have little modules/widgets that they can use to create flexible layouts. E.g. full-width image, quote, gallery, etc. We create these modules so that they can be reused using __, and then have one Flex Template page template composed of a single [Flexible Content field type](https://www.advancedcustomfields.com/resources/flexible-content/) that allows for these components to be used and reused.
+
+### Misc. Tips
+
+* Keep in mind how basic ACF is. It only effects the interface for editing key/value pairs for future entries. If you change a field name in ACF, it won't apply to past entries.
+* Timber has some really helpful built-ins for using ACF: http://timber.github.io/timber/#acf-cookbook
