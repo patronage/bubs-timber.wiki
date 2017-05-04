@@ -1,8 +1,12 @@
 ## Todo
-
-* setting up apache
 * local config files
 * database imports
+
+## Setting Up Apache
+
+If you don't already have an Apache server setup on your mac, we recommend starting with MAMP per the doc below:
+
+https://codex.wordpress.org/Installing_WordPress_Locally_on_Your_Mac_With_MAMP
 
 ## Customizing plugins
 
