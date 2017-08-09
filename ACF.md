@@ -38,7 +38,7 @@ We've settled on a naming convention to prefix field names that helps on larger 
 ### Field names
 
 Timber has reserved names like `{{ post.link }}`. You can't name your acf fields using `link` for example:
-https://github.com/timber/timber/wiki/TimberPost#definitions
+https://timber.github.io/docs/reference/timber-post/#definitions
 
 So in general if we're working on something like a issue that has a link field, we'll prefix so that with `issue_link`, `issue_hero`, etc.
 
