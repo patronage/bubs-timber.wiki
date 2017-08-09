@@ -25,6 +25,23 @@ One thing to make sure is that you're `acf-json` folder is writeable locally. Yo
 
 ## Using ACF
 
+### Naming conventions for field groups
+
+We've settled on a naming convention to prefix field names that helps on larger sites where you might have many ACF fields.
+
+* `Clone: ` A child group that is a part of other fields, but never used on its own.
+* `Flex: ` A child group that is a part of a parent flex content field.
+* `Template: ` A group of fields specific to a specific template.
+* `Post Type: ` A group of fields specific to a single post type.
+* `Shared: ` A group of fields used across multiple post types or templates.
+
+### Field names
+
+Timber has reserved names like `{{ post.link }}`. You can't name your acf fields using `link` for example:
+https://github.com/timber/timber/wiki/TimberPost#definitions
+
+So in general if we're working on something like a issue that has a link field, we'll prefix so that with `issue_link`, `issue_hero`, etc.
+
 ### Flex Content and reusable fields
 
 One approach that clients love is to have little modules/widgets that they can use to create flexible layouts. E.g. full-width image, quote, gallery, etc. We create these modules so that they can be reused using __, and then have one Flex Template page template composed of a single [Flexible Content field type](https://www.advancedcustomfields.com/resources/flexible-content/) that allows for these components to be used and reused.
