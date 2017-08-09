@@ -16,9 +16,10 @@ DELETE FROM `wp_posts` WHERE `post_type` = 'acf-field-group' OR `post_type` = 'a
 
 ### Development
 
-Locally, you'll frequently be pulling the DB down from production, so you'll have the same zero DB entries, and be unable to edit fields. In order to make things editable via the ACF editor, you need to sync the field group via the `Sync available` tab. After syncing, make your changes, then commit the resulting changes. Once deployed, there is nothing to do to make those changes viewable in production.
+Locally, you'll frequently be pulling the DB down from production, so you'll have the same zero DB entries, and be unable to edit fields. In order to make things editable via the ACF editor, you need to sync the field group via the `Sync available` tab. After syncing, make your changes, then commit the resulting changes. Once deployed, there is nothing to do to make those changes viewable in production. There is a select all option that allows you to sync everything.
 
-If you want to make the entire set of ACF fields editable , you can use the [acf-pro-sync](https://wordpress.org/plugins/acf-pro-sync/) plugin which will clear out and then re-create all ACF fields in the database. We install this by default, and enable via `mu-plugins/local-plugins.php`.
+If for some reason you need to nuke everything, and reset the full DB to match your JSON, there is this plugin:
+ [acf-pro-sync](https://wordpress.org/plugins/acf-pro-sync/).
 
 One thing to make sure is that you're `acf-json` folder is writeable locally. You can use this command, which we also make happen automatically as a part of running composer install: `chmod -R 755 wp-content/themes/nextgen/acf-json/*`.
 
@@ -27,6 +28,12 @@ One thing to make sure is that you're `acf-json` folder is writeable locally. Yo
 ### Flex Content and reusable fields
 
 One approach that clients love is to have little modules/widgets that they can use to create flexible layouts. E.g. full-width image, quote, gallery, etc. We create these modules so that they can be reused using __, and then have one Flex Template page template composed of a single [Flexible Content field type](https://www.advancedcustomfields.com/resources/flexible-content/) that allows for these components to be used and reused.
+
+### Images should be setup to return "Post ID", not "Post Object"
+
+Per: https://timber.github.io/docs/guides/acf-cookbook/
+
+We usually follow this same pattern for relationships, but might want to revisit (CC)
 
 ### Misc. Tips
 
